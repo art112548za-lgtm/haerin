@@ -1,0 +1,65 @@
+<Window x:Class="XoneUncrownedKings.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:XoneUncrownedKings"
+        Title="HAERIN · NewJeans" Width="640" Height="400"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="False" Topmost="True" FontFamily="Segoe UI" Icon="Assets/app.ico">
+    <Grid Margin="18">
+        <!-- soft green glow plate -->
+        <Border CornerRadius="30" Background="White">
+            <Border.Effect>
+                <DropShadowEffect Color="#FF5BC236" BlurRadius="30" ShadowDepth="0" Opacity="0.5"/>
+            </Border.Effect>
+        </Border>
+
+        <Border x:Name="Card" CornerRadius="30" Background="{StaticResource BgBrush}" BorderBrush="White" BorderThickness="4"
+                RenderTransformOrigin="0.5,0.5">
+            <Border.Clip>
+                <RectangleGeometry Rect="0,0,604,364" RadiusX="30" RadiusY="30"/>
+            </Border.Clip>
+            <Border.RenderTransform>
+                <ScaleTransform x:Name="CardScale" ScaleX="0.92" ScaleY="0.92"/>
+            </Border.RenderTransform>
+            <Grid>
+                <local:WaveCanvas x:Name="Waves"/>
+                <Canvas x:Name="DecorLayer" IsHitTestVisible="False"/>
+
+                <!-- heart-shaped photo (or cat face) -->
+                <Grid x:Name="HeartHost" Width="150" Height="132" VerticalAlignment="Top" HorizontalAlignment="Center"
+                      Margin="0,20,0,0" RenderTransformOrigin="0.5,0.5">
+                    <Grid.RenderTransform>
+                        <ScaleTransform x:Name="HeartScale" ScaleX="0.2" ScaleY="0.2"/>
+                    </Grid.RenderTransform>
+                </Grid>
+
+                <!-- HAERIN bubble letters (built in code) -->
+                <StackPanel x:Name="TitleHost" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,158,0,0"/>
+
+                <Border x:Name="SubPill" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,236,0,0"
+                        CornerRadius="14" Padding="16,4" Background="White" BorderBrush="#FFBFE0B3" BorderThickness="1.5" Opacity="0">
+                    <TextBlock Text="N E W J E A N S" FontSize="10" FontWeight="Bold" Foreground="{StaticResource AccentSoftBrush}"/>
+                </Border>
+
+                <Grid VerticalAlignment="Bottom" Margin="60,0,60,24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,7">
+                        <TextBlock x:Name="Status" Text="" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                        <TextBlock x:Name="Pct" Text="0%" FontSize="12" FontWeight="Bold" Foreground="{StaticResource AccentSoftBrush}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid Grid.Row="1" Height="14">
+                        <Border Background="White" BorderBrush="#FFBFE0B3" BorderThickness="1.5" CornerRadius="7"/>
+                        <Border x:Name="Fill" Width="0" Margin="2" HorizontalAlignment="Left" CornerRadius="5" Background="{StaticResource AccentGradient}"/>
+                        <Grid x:Name="Marker" Width="20" Height="18" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-4,0,0,0">
+                            <Grid.RenderTransform><TranslateTransform x:Name="MarkerMove" X="0"/></Grid.RenderTransform>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
